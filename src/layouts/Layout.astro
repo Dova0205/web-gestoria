@@ -13,25 +13,33 @@ const {
 	description = "Silbert Seguros - Asesoramiento integral en seguros patrimoniales, vida y ART. Más de 30 años protegiendo tu futuro en Buenos Aires.",
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const gaId = import.meta.env.PUBLIC_GA_ID;
+const enableGA = import.meta.env.PROD && Boolean(gaId);
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
-		<!-- Google tag (gtag.js) -->
-		<script
-			is:inline
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-20DZ9399NR"
-		></script>
-		<script is:inline>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
-			gtag("config", "G-20DZ9399NR");
-		</script>
+		{
+			enableGA && (
+				<>
+					{/* Google tag (gtag.js) */}
+					<script
+						is:inline
+						async
+						src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+					/>
+					<script is:inline define:vars={{ gaId }}>
+						window.dataLayer = window.dataLayer || [];
+						function gtag() {
+							dataLayer.push(arguments);
+						}
+						gtag("js", new Date());
+						gtag("config", gaId);
+					</script>
+				</>
+			)
+		}
 
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -139,6 +147,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<WhatsAppButton />
 
 		<script>
+			import { trackEvent } from "../utils/analytics";
+
 			// SCROLL REVEAL ANIMATIONS
 			const reveals = document.querySelectorAll(".reveal");
 			const revealObserver = new IntersectionObserver(
@@ -154,6 +164,26 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 			);
 
 			reveals.forEach((reveal) => revealObserver.observe(reveal));
+
+			// DELEGATED LEAD CLICK TRACKING
+			document.addEventListener("click", (e) => {
+				const link = (e.target as Element | null)?.closest("a");
+				if (!link) return;
+
+				const href = link.getAttribute("href") || "";
+				const page_path = window.location.pathname;
+
+				if (href.includes("wa.me")) {
+					trackEvent("whatsapp_click", {
+						page_path,
+						label: link.getAttribute("aria-label") || "whatsapp",
+					});
+				} else if (href.startsWith("tel:")) {
+					trackEvent("phone_click", { page_path });
+				} else if (href.startsWith("mailto:")) {
+					trackEvent("email_click", { page_path });
+				}
+			});
 		</script>
 	</body>
 </html>
