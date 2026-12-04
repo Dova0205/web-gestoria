@@ -20,26 +20,24 @@ const enableGA = import.meta.env.PROD && Boolean(gaId);
 <!doctype html>
 <html lang="es">
 	<head>
-		{
-			enableGA && (
-				<>
-					{/* Google tag (gtag.js) */}
-					<script
-						is:inline
-						async
-						src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-					/>
-					<script is:inline define:vars={{ gaId }}>
-						window.dataLayer = window.dataLayer || [];
-						function gtag() {
-							dataLayer.push(arguments);
-						}
-						gtag("js", new Date());
-						gtag("config", gaId);
-					</script>
-				</>
-			)
-		}
+		{enableGA && (
+			<>
+				{/* Google tag (gtag.js) */}
+				<script
+					is:inline
+					async
+					src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+				/>
+				<script is:inline define:vars={{ gaId }}>
+					window.dataLayer = window.dataLayer || [];
+					window.gtag = function () {
+						window.dataLayer.push(arguments);
+					};
+					window.gtag("js", new Date());
+					window.gtag("config", gaId);
+				</script>
+			</>
+		)}
 
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
