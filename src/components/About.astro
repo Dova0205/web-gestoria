@@ -1,14 +1,14 @@
 ---
-import { Image } from 'astro:assets';
-import oficinaSrc from '../assets/oficina.jpg';
+import { Image } from "astro:assets";
+import oficinaSrc from "../assets/oficina.jpg";
 ---
+
 <section id="nosotros" class="about-section">
   <div class="container">
-    
     <div class="image-col reveal">
-      <Image 
-        src={oficinaSrc} 
-        alt="Oficina Silbert Seguros" 
+      <Image
+        src={oficinaSrc}
+        alt="Oficina Silbert Seguros"
         class="about-img"
         widths={[300, 400, 600, 800, 1200]}
         sizes="(max-width: 900px) 100vw, 50vw"
@@ -18,7 +18,11 @@ import oficinaSrc from '../assets/oficina.jpg';
       />
       <div class="experience-badge">
         <span class="years">30+</span>
-        <span class="text">Años de<br>Experiencia</span>
+        <span class="text">
+          Años de
+          <br />
+          Experiencia
+        </span>
       </div>
     </div>
 
@@ -26,26 +30,29 @@ import oficinaSrc from '../assets/oficina.jpg';
       <h4 class="subtitle">SOBRE NOSOTROS</h4>
       <h2>Compromiso y Transparencia en cada Póliza</h2>
       <p>
-        En <strong>Silbert Seguros</strong>, entendemos que detrás de cada auto, cada casa o cada empresa, hay años de esfuerzo. Nuestro objetivo no es solo vender un seguro, sino brindarte la tranquilidad de saber que tu patrimonio está realmente protegido.
+        En <strong>Silbert Seguros</strong>, entendemos que detrás de cada auto,
+        cada casa o cada empresa, hay años de esfuerzo. Nuestro objetivo no es
+        solo vender un seguro, sino brindarte la tranquilidad de saber que tu
+        patrimonio está realmente protegido.
       </p>
       <p>
-        Fundada con la visión de <strong>Jorge Silbert</strong>, hoy honramos su legado combinando la agilidad de la gestión digital con el trato humano que siempre nos caracterizó.
+        Fundada con la visión de <strong>Jorge Silbert</strong>, hoy honramos su
+        legado combinando la agilidad de la gestión digital con el trato humano
+        que siempre nos caracterizó.
       </p>
-      
+
       <ul class="features-list">
         <li>
-            <span class="check">✓</span> Atención personalizada directa
+          <span class="check">✓</span> Atención personalizada directa
         </li>
         <li>
-            <span class="check">✓</span> Gestión rápida de siniestros
+          <span class="check">✓</span> Gestión rápida de siniestros
         </li>
         <li>
-            <span class="check">✓</span> Las mejores compañías del mercado
+          <span class="check">✓</span> Las mejores compañías del mercado
         </li>
       </ul>
-
     </div>
-
   </div>
 </section>
 
@@ -53,7 +60,7 @@ import oficinaSrc from '../assets/oficina.jpg';
   .about-section {
     padding: 3rem 0;
     background-color: white;
-    overflow: hidden; 
+    overflow: hidden;
   }
 
   .container {
@@ -65,7 +72,6 @@ import oficinaSrc from '../assets/oficina.jpg';
     gap: 60px;
   }
 
-  /* --- IMAGEN --- */
   .image-col {
     flex: 1;
     position: relative;
@@ -74,7 +80,7 @@ import oficinaSrc from '../assets/oficina.jpg';
   .about-img {
     width: 100%;
     border-radius: 10px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
     object-fit: cover;
   }
 
@@ -87,20 +93,22 @@ import oficinaSrc from '../assets/oficina.jpg';
     padding: 2rem;
     border-radius: 10px;
     text-align: center;
-    box-shadow: 0 10px 20px rgba(0,51,102,0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 51, 102, 0.3);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
   }
 
   .experience-badge:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0,51,102,0.4);
+    box-shadow: 0 15px 30px rgba(0, 51, 102, 0.4);
   }
 
   .years {
     display: block;
     font-size: 2.5rem;
     font-weight: 800;
-    color: #ff4500;
+    color: #ff784d;
     line-height: 1;
   }
 
@@ -110,13 +118,12 @@ import oficinaSrc from '../assets/oficina.jpg';
     letter-spacing: 1px;
   }
 
-  /* --- TEXTO --- */
   .text-col {
     flex: 1;
   }
 
   .subtitle {
-    color: #ff4500;
+    color: #ff784d;
     font-weight: bold;
     margin-bottom: 0.5rem;
     letter-spacing: 2px;
@@ -148,7 +155,9 @@ import oficinaSrc from '../assets/oficina.jpg';
     font-weight: 500;
     display: flex;
     align-items: center;
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      color 0.2s ease;
   }
 
   .features-list li:hover {
@@ -167,7 +176,7 @@ import oficinaSrc from '../assets/oficina.jpg';
     .container {
       flex-direction: column;
     }
-    
+
     .experience-badge {
       right: 20px;
     }

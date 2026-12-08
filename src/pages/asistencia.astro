@@ -128,66 +128,70 @@ const icons: any = {
   </script>
   <main class="page-container">
     <header class="page-header">
-      <h1>Asistencia y <span class="highlight">Emergencias</span></h1>
+      <h1>
+        Asistencia y <span class="highlight">Emergencias</span>
+      </h1>
       <p>
         Tené a mano tu póliza y contactá directamente con tu compañía las 24hs.
       </p>
     </header>
 
     <div class="cards-grid">
-      {
-        companies.map((company) => (
-          <article class="company-card">
-            <div class="card-header">
-              <Image src={company.logo} alt={`Logo ${company.name}`} />
-            </div>
+      {companies.map((company) => (
+        <article class="company-card">
+          <div class="card-header">
+            <Image src={company.logo} alt={`Logo ${company.name}`} />
+          </div>
 
-            <div class="card-body">
-              <a href={`tel:${company.num1}`} class="btn-call btn-grua">
-                <span class="icon-svg" set:html={icons[company.icon1]} />
+          <div class="card-body">
+            <a href={`tel:${company.num1}`} class="btn-call btn-grua">
+              <span class="icon-svg" set:html={icons[company.icon1]} />
+              <div>
+                <span class="label">{company.label1}</span>
+                <span class="number">{company.num1}</span>
+              </div>
+            </a>
+
+            {company.num2 && (
+              <a
+                href={
+                  company.icon2 === "whatsapp"
+                    ? `https://wa.me/${company.num2}`
+                    : `tel:${company.num2}`
+                }
+                target={company.icon2 === "whatsapp" ? "_blank" : "_self"}
+                rel={
+                  company.icon2 === "whatsapp"
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                class={`btn-call ${company.icon2 === "barco" ? "btn-nautica" : "btn-whatsapp"}`}
+              >
+                <span class="icon-svg" set:html={icons[company.icon2]} />
                 <div>
-                  <span class="label">{company.label1}</span>
-                  <span class="number">{company.num1}</span>
+                  <span class="label">{company.label2}</span>
+                  <span class="number">
+                    {company.icon2 === "whatsapp" ? "Abrir Chat" : company.num2}
+                  </span>
                 </div>
               </a>
+            )}
 
-              {company.num2 && (
-                <a
-                  href={
-                    company.icon2 === "whatsapp"
-                      ? `https://wa.me/${company.num2}`
-                      : `tel:${company.num2}`
-                  }
-                  target={company.icon2 === "whatsapp" ? "_blank" : "_self"}
-                  rel={company.icon2 === "whatsapp" ? "noopener noreferrer" : undefined}
-                  class={`btn-call ${company.icon2 === "barco" ? "btn-nautica" : "btn-whatsapp"}`}
-                >
-                  <span class="icon-svg" set:html={icons[company.icon2]} />
-                  <div>
-                    <span class="label">{company.label2}</span>
-                    <span class="number">
-                      {company.icon2 === "whatsapp"
-                        ? "Abrir Chat"
-                        : company.num2}
-                    </span>
-                  </div>
-                </a>
-              )}
-
-              {company.extraInfo && (
-                <div class="extra-info">
-                  <p>{company.extraInfo.split('<br>').map((line, i) => (
+            {company.extraInfo && (
+              <div class="extra-info">
+                <p>
+                  {company.extraInfo.split("<br>").map((line, i) => (
                     <>
                       {line}
                       {i === 0 && <br />}
                     </>
-                  ))}</p>
-                </div>
-              )}
-            </div>
-          </article>
-        ))
-      }
+                  ))}
+                </p>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
     </div>
   </main>
 </Layout>
@@ -208,6 +212,10 @@ const icons: any = {
     font-size: 2.5rem;
     color: #1a1a1a;
     margin-bottom: 0.5rem;
+  }
+
+  .page-container h1 {
+    color: #003366;
   }
 
   .highlight {
@@ -317,12 +325,15 @@ const icons: any = {
   .btn-grua {
     background-color: #fff0eb;
     color: #cc3700;
+    color: #d13e00;
     border: 1px solid #ffccbc;
   }
   .btn-grua:hover {
     background-color: #ff4500;
+    background-color: #d13e00;
     color: white;
     border-color: #ff4500;
+    border-color: #d13e00;
   }
 
   /* BOTÓN: NÁUTICA (Azul) */
