@@ -46,10 +46,6 @@ const enableGA = import.meta.env.PROD && Boolean(gaId);
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta
-			name="keywords"
-			content="gestoria, seguros, automotor, tramites, buenos aires, silbert, silvert, silver seguros, zilbert, seguro auto, seguro hogar"
-		/>
 		<meta name="author" content="Silbert Seguros" />
 		<meta name="theme-color" content="#063768" />
 
@@ -93,17 +89,88 @@ const enableGA = import.meta.env.PROD && Boolean(gaId);
 			{
 				"@context": "https://schema.org",
 				"@type": "InsuranceAgency",
+				"@id": "https://silbertseguros.com.ar/#organization",
 				"name": "Silbert Seguros",
+				"url": "https://silbertseguros.com.ar",
 				"image": "https://silbertseguros.com.ar/logo.png",
-				"description": "Asesoramiento integral en seguros y gestoría automotor.",
+				"description": "Productor asesor de seguros en Belgrano, CABA. Seguros de auto, hogar, motos, caución de alquiler, vida y accidentes personales en CABA y GBA.",
 				"telephone": "+5491158778821",
 				"address": {
 					"@type": "PostalAddress",
 					"streetAddress": "Montañeses 1892",
 					"addressLocality": "Belgrano",
-					"addressRegion": "Buenos Aires",
+					"addressRegion": "Ciudad Autónoma de Buenos Aires",
 					"postalCode": "1428",
 					"addressCountry": "AR"
+				},
+				"geo": {
+					"@type": "GeoCoordinates",
+					"latitude": -34.5579,
+					"longitude": -58.4488
+				},
+				"areaServed": [
+					{
+						"@type": "City",
+						"name": "Ciudad Autónoma de Buenos Aires"
+					},
+					{
+						"@type": "AdministrativeArea",
+						"name": "Gran Buenos Aires"
+					}
+				],
+				"hasOfferCatalog": {
+					"@type": "OfferCatalog",
+					"name": "Seguros para Particulares en CABA y GBA",
+					"itemListElement": [
+						{
+							"@type": "Offer",
+							"itemOffered": {
+								"@type": "Service",
+								"name": "Seguro Automotor",
+								"url": "https://silbertseguros.com.ar/seguros/automotor"
+							}
+						},
+						{
+							"@type": "Offer",
+							"itemOffered": {
+								"@type": "Service",
+								"name": "Seguro de Hogar y Combinado Familiar",
+								"url": "https://silbertseguros.com.ar/seguros/hogar"
+							}
+						},
+						{
+							"@type": "Offer",
+							"itemOffered": {
+								"@type": "Service",
+								"name": "Seguro de Motos",
+								"url": "https://silbertseguros.com.ar/seguros/motos"
+							}
+						},
+						{
+							"@type": "Offer",
+							"itemOffered": {
+								"@type": "Service",
+								"name": "Seguro de Caución para Alquiler",
+								"url": "https://silbertseguros.com.ar/seguros/caucion-alquiler"
+							}
+						},
+						{
+							"@type": "Offer",
+							"itemOffered": {
+								"@type": "Service",
+								"name": "Seguro de Vida y Retiro",
+								"url": "https://silbertseguros.com.ar/seguros/vida"
+							}
+						},
+						{
+							"@type": "Offer",
+							"itemOffered": {
+								"@type": "Service",
+								"name": "Seguro de Accidentes Personales",
+								"url": "https://silbertseguros.com.ar/seguros/accidentes-personales"
+							}
+						}
+					]
 				},
 				"priceRange": "$$",
 				"openingHoursSpecification": [
@@ -123,7 +190,6 @@ const enableGA = import.meta.env.PROD && Boolean(gaId);
 			}
 		</script>
 		<style is:inline>
-			/* --- REVEAL ANIMATIONS --- */
 			.reveal {
 				opacity: 0;
 				transform: translateY(30px);
@@ -147,7 +213,6 @@ const enableGA = import.meta.env.PROD && Boolean(gaId);
 		<script>
 			import { trackEvent } from "../utils/analytics";
 
-			// SCROLL REVEAL ANIMATIONS
 			const reveals = document.querySelectorAll(".reveal");
 			const revealObserver = new IntersectionObserver(
 				(entries, observer) => {
@@ -163,7 +228,6 @@ const enableGA = import.meta.env.PROD && Boolean(gaId);
 
 			reveals.forEach((reveal) => revealObserver.observe(reveal));
 
-			// DELEGATED LEAD CLICK TRACKING
 			document.addEventListener("click", (e) => {
 				const link = (e.target as Element | null)?.closest("a");
 				if (!link) return;

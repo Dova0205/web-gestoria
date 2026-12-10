@@ -21,18 +21,30 @@ import logoSrc from "../assets/logo.svg";
     </div>
 
     <ul class="nav-links" id="nav-menu">
-      <li><a href="/#servicios">Servicios</a></li>
-      <li><a href="/#companias">Compañías</a></li>
-      <li><a href="/#nosotros">Nosotros</a></li>
       <li>
-        <a href="/asistencia" style="color: #FF784D; font-weight: bold;"
-          >SOS / Asistencia</a
-        >
+        <a href="/#servicios">Servicios</a>
       </li>
-      <li><a href="/contacto" class="btn-contacto-movil">Contactar</a></li>
+      <li>
+        <a href="/#companias">Compañías</a>
+      </li>
+      <li>
+        <a href="/#nosotros">Nosotros</a>
+      </li>
+      <li>
+        <a href="/asistencia" style="color: #FF784D; font-weight: bold;">
+          SOS / Asistencia
+        </a>
+      </li>
+      <li>
+        <a href="/contacto" class="btn-contacto-movil">
+          Contactar
+        </a>
+      </li>
     </ul>
 
-    <a href="/contacto" class="btn-contacto-pc">Contactar</a>
+    <a href="/contacto" class="btn-contacto-pc">
+      Contactar
+    </a>
   </div>
 </nav>
 
@@ -104,7 +116,6 @@ import logoSrc from "../assets/logo.svg";
     align-items: center;
   }
 
-  /* --- ESTILOS DEL NUEVO LOGO --- */
   .logo-link {
     display: flex;
     align-items: center;
@@ -125,7 +136,6 @@ import logoSrc from "../assets/logo.svg";
     transform: scale(1.05);
   }
 
-  /* --- RESTO DE ESTILOS (Links y Botones) --- */
   .nav-links {
     list-style: none;
     display: flex;
@@ -134,7 +144,7 @@ import logoSrc from "../assets/logo.svg";
   }
 
   .nav-links a {
-    color: #e0e0e0;
+    color: #ffffff;
     text-decoration: none;
     font-size: 1rem;
     font-weight: 500;
@@ -146,7 +156,7 @@ import logoSrc from "../assets/logo.svg";
   }
 
   .nav-links a:hover {
-    color: white;
+    font-weight: bold;
   }
 
   .nav-links a.active-spy {
@@ -175,6 +185,10 @@ import logoSrc from "../assets/logo.svg";
     padding: 10px 20px;
     border-radius: 5px;
     font-weight: bold;
+  }
+
+  .btn-contacto-movil:hover {
+    background-color: #a83200;
   }
 
   .hamburger {
