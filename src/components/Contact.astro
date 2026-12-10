@@ -51,6 +51,7 @@
             id="nombre"
             name="nombre"
             maxlength="100"
+            autocomplete="name"
             placeholder="Ej: Juan Pérez"
             required
           />
@@ -63,6 +64,7 @@
             id="telefono"
             name="telefono"
             maxlength="25"
+            autocomplete="tel"
             placeholder="Ej: 11 1234 5678"
             required
           />
@@ -99,6 +101,13 @@
         </div>
 
         <button type="submit" class="btn-submit">ENVIAR CONSULTA</button>
+
+        <p class="privacy-note">
+          Tus datos se envían directo por WhatsApp y no se guardan en servidores
+          externos. <a href="/privacidad">Política de Privacidad</a>.
+        </p>
+
+        <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
       </form>
     </div>
   </div>
@@ -113,12 +122,19 @@
       "mensaje",
     ) as HTMLTextAreaElement;
 
-    const ayudas: any = {
+    const ayudas: Record<string, string> = {
       Automotor: "Por favor indícanos: Marca, Modelo y Año del vehículo.",
       Motos: "Por favor indícanos: Marca, Cilindrada y Año.",
       Hogar: "¿Es casa o departamento? ¿Metros cuadrados aproximados?",
+      Caucion: "¿Alquiler mensual aproximado, localidad y si es vivienda o local?",
+      Comercio: "¿Rubro del comercio, localidad y si el local es propio o alquilado?",
+      Flotas: "¿Cuántos vehículos componen la flota y de qué tipo?",
       Vida: "¿Qué edad tienes y qué capital te gustaría asegurar?",
       ART: "¿Cuántos empleados tiene la nómina aproximadamente?",
+      AP: "¿Qué actividad realizás y si necesitás cláusula de no repetición?",
+      RC: "¿Qué actividad profesional o comercial querés cubrir?",
+      Transporte: "¿Tipo de mercadería habitual y alcance de los traslados?",
+      Agro: "¿Qué bienes rurales querés asegurar y en qué provincia?",
       Otro: "Cuéntanos brevemente en qué podemos ayudarte.",
     };
 
@@ -176,6 +192,7 @@
 
     // --- ENVÍO A WHATSAPP ---
     const form = document.getElementById("contactForm");
+    const feedbackEl = document.getElementById("formFeedback");
 
     if (form) {
       form.addEventListener("submit", function (e) {
@@ -222,6 +239,18 @@
         const url = `https://wa.me/${telefonoDestino}?text=${encodeURIComponent(texto)}`;
 
         window.open(url, "_blank", "noopener,noreferrer");
+
+        if (feedbackEl) {
+          feedbackEl.textContent =
+            "Se abrió WhatsApp con tu consulta. Si no se abrió automáticamente, ";
+          const fallbackLink = document.createElement("a");
+          fallbackLink.href = url;
+          fallbackLink.target = "_blank";
+          fallbackLink.rel = "noopener noreferrer";
+          fallbackLink.textContent = "hacé clic acá";
+          feedbackEl.appendChild(fallbackLink);
+          feedbackEl.appendChild(document.createTextNode("."));
+        }
       });
     }
   });
@@ -336,6 +365,33 @@
     background-color: #a83200;
     transform: translateY(-3px);
     box-shadow: 0 5px 15px rgba(168, 50, 0, 0.3);
+  }
+
+  .privacy-note {
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+    color: #475569;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .privacy-note a {
+    color: #003366;
+    font-weight: 600;
+  }
+
+  .form-feedback {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: #065f46;
+    font-weight: 600;
+    text-align: center;
+    min-height: 1.2em;
+  }
+
+  .form-feedback a {
+    color: #003366;
+    text-decoration: underline;
   }
 
   .link-direccion {
